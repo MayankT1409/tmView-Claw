@@ -1,0 +1,37 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Parameters:
+  ProxyParamName:
+    Type: String
+    Default: tmview-proxies
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 28
+    MemorySize: 256
+
+Resources:
+  BridgeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: app.handler
+      Environment:
+        Variables:
+          PROXY_PARAM_NAME: !Ref ProxyParamName
+      Policies:
+        - SSMParameterReadPolicy:
+            ParameterName: !Ref ProxyParamName
+      Events:
+        Search:
+          Type: HttpApi
+          Properties: {Path: /search, Method: GET}
+        Health:
+          Type: HttpApi
+          Properties: {Path: /health, Method: GET}
+
+Outputs:
+  ApiUrl:
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
