@@ -1,0 +1,14 @@
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "tmview-live-bridge"
+resolve_s3 = true
+s3_prefix = "tmview-live-bridge"
+region = "ap-south-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "ProxyParamName=\"tmview-proxies\""
+image_repositories = []
+
+[default.global.parameters]
+region = "ap-south-1"
